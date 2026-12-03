@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Daily Word Game – Play Letter Loop Free</title>
+    <meta name="description" content="Play Letter Loop, a free daily word game. Build words from seven letters, include the center letter, track your streak and share your result.">
+    <link rel="canonical" href="https://wordunscramble.eu/daily-word-game/">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="alternate icon" href="/favicon.ico">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <meta name="theme-color" content="#315f9f">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WordUnscramble.eu">
+    <meta property="og:title" content="Daily Letter Loop – Free Word Game">
+    <meta property="og:description" content="Find ten words from seven letters. A new free puzzle every day.">
+    <meta property="og:url" content="https://wordunscramble.eu/daily-word-game/">
+    <meta property="og:image" content="https://wordunscramble.eu/social-card.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="google-adsense-account" content="ca-pub-9212084765206199">
+    <link rel="stylesheet" href="/assets/style.css?v=20261203-game1">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Game","name":"Daily Letter Loop","url":"https://wordunscramble.eu/daily-word-game/","description":"A free daily word game where players build words from seven letters and must include the center letter.","gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"WordUnscramble.eu","url":"https://wordunscramble.eu/"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://wordunscramble.eu/"},{"@type":"ListItem","position":2,"name":"Daily Letter Loop","item":"https://wordunscramble.eu/daily-word-game/"}]}</script>
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9212084765206199" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <header><div class="shell nav"><a class="brand" href="/" aria-label="WordUnscramble.eu home"><img class="brand-logo" src="/assets/wordunscramble-logo.png" alt="WordUnscramble.eu" width="260" height="48"></a><nav><a href="/">Word Unscrambler</a><a href="/anagram-solver/">Anagram Solver</a><a href="/word-finder/">Word Finder</a><a href="/wordle-solver/">Wordle Solver</a><a href="/crossword-solver/">Crossword Solver</a><a href="/daily-word-game/" aria-current="page">Play</a><a href="/guides/">Guides</a></nav></div></header>
+    <main class="shell">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">Daily Letter Loop</span></nav>
+      <section class="tool letter-loop" aria-labelledby="game-title">
+        <p class="eyebrow">A new puzzle every day</p>
+        <h1 id="game-title">Daily Letter Loop</h1>
+        <p class="lead">Make words with the seven letters. Every word must contain the blue center letter. Find ten to complete today's challenge.</p>
+        <div class="game-statusbar" aria-label="Game progress">
+          <div><small>Found</small><strong><span id="game-found">0</span>/10</strong></div>
+          <div><small>Score</small><strong id="game-score">0</strong></div>
+          <div><small>Streak</small><strong><span id="game-streak">0</span> days</strong></div>
+        </div>
+        <div id="game-loading" class="game-message" role="status">Preparing today's puzzle…</div>
+        <div id="game-board" hidden>
+          <div class="letter-wheel" id="letter-wheel" aria-label="Available letters"></div>
+          <div class="game-entry">
+            <label for="game-word">Your word</label>
+            <div><input id="game-word" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="9" placeholder="Type a word" aria-describedby="game-rules"><button id="game-submit" type="button">ADD WORD</button></div>
+          </div>
+          <p id="game-message" class="game-message" role="status" aria-live="polite">Words need at least four letters.</p>
+          <div class="game-actions"><button id="game-shuffle" class="secondary" type="button">Shuffle letters</button><button id="game-hint" class="secondary" type="button">Give me a hint</button><button id="game-share" class="secondary" type="button">Share result</button></div>
+          <div class="progress-track" aria-hidden="true"><span id="game-progress"></span></div>
+          <section class="found-words" aria-labelledby="found-title"><div><h2 id="found-title">Words you found</h2><span id="game-total-note"></span></div><ul id="game-words"><li class="empty-word">No words yet — your first one is waiting.</li></ul></section>
+        </div>
+      </section>
+
+      <section class="content" id="game-rules">
+        <h2>How to play Letter Loop</h2>
+        <p class="content-intro">Each daily puzzle has seven different letters. The blue center letter is required in every answer, while the six outer letters can be used as often as needed.</p>
+        <div class="steps"><div><strong>Use four or more letters</strong><p>Short two- and three-letter words do not count in this game.</p></div><div><strong>Include the center letter</strong><p>Every accepted word must contain the blue letter at least once.</p></div><div><strong>Find ten words</strong><p>Ten words complete the daily challenge. Keep playing to improve your score.</p></div></div>
+        <p>Letters may be repeated. Proper names, abbreviations, hyphenated terms and words outside the game's common-English list are not accepted. The puzzle runs in your browser and does not require an account.</p>
+
+        <h2>How scoring works</h2>
+        <p>Four-letter words earn one point. Longer words earn one point per letter. A word that uses all seven available letters earns seven bonus points. Your result and daily streak are saved only in this browser.</p>
+        <p>The goal of ten words is deliberately reachable without needing every possible answer. Some puzzles contain more valid words than others, so the displayed score is best used to compare your own attempts rather than different calendar days.</p>
+
+        <h2>Strategies for finding more words</h2>
+        <p>Start by forming a short word around the required letter. Then test familiar beginnings such as <em>re-</em>, <em>un-</em> and <em>in-</em>, and endings such as <em>-er</em>, <em>-ed</em>, <em>-ing</em> and <em>-ly</em>. Because letters can repeat, a letter appearing once in the wheel can appear more than once in an answer.</p>
+        <p>Use the shuffle button when the same letter order starts to feel fixed. Rearranging the wheel does not change the puzzle, but a new visual pattern often makes familiar combinations easier to notice. The hint button reveals the first letter and length of an unfound answer without entering it for you.</p>
+
+        <h2>Why does a valid-looking word get rejected?</h2>
+        <p>Letter Loop uses the site's curated common-English list so the game remains approachable. Dictionaries disagree about inflections, regional spellings, names and specialist terms. A rejected entry may be a real term that is absent from this particular list; rejection is not a general dictionary ruling.</p>
+        <p>For a broader search, use the <a href="/">Word Unscrambler</a>. For fixed-position puzzles, try the <a href="/wordle-solver/">Wordle Solver</a>, or read our <a href="/how-it-works/">word-list methodology</a>.</p>
+
+        <h2>Privacy and fair play</h2>
+        <p>No sign-in is needed. The words you find, your score and your streak are stored locally on your device. Sharing copies a compact result summary without revealing the answers, so friends can play the same daily puzzle without spoilers.</p>
+      </section>
+    </main>
+    <footer><div class="shell"><div class="footerlinks"><a href="/">Word Unscrambler</a><a href="/anagram-solver/">Anagram Solver</a><a href="/word-finder/">Word Finder</a><a href="/daily-word-game/">Daily Game</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/how-it-works/">How it works</a><a href="/editorial-policy/">Editorial policy</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><p>Independent English word tool. Game trademarks belong to their respective owners.</p></div></footer>
+    <script src="/assets/daily-word-game.js?v=20261203-1" defer></script>
+  </body>
+</html>
