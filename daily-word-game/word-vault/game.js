@@ -424,6 +424,62 @@ function win() {
 }
 function streakNow() { return S.stats.last >= today() - 1 ? S.stats.streak : 0; }
 function nextIn() { var s = 86400 - Math.floor(Date.now() / 1000) % 86400; return Math.floor(s / 3600) + ':' + ('0' + Math.floor(s / 60) % 60).slice(-2) + ':' + ('0' + s % 60).slice(-2); }
+// Double Take: one letter bank, two different answers.
+var pairs = [
+'EARTH|HEART|Our home planet|It pumps blood',
+'ANGEL|ANGLE|A winged messenger|Measured in degrees',
+'LISTEN|SILENT|Pay attention with your ears|Making no sound',
+'BELOW|ELBOW|Lower down|Bend your arm here',
+'STONE|NOTES|A small rock|Marks on sheet music',
+'BRAG|GRAB|Boast|Take hold quickly',
+'CARE|RACE|Look after someone|A contest of speed',
+'NIGHT|THING|After sunset|An object',
+'TRAIL|TRIAL|A path through the woods|A day in court',
+'LEAST|STEAL|Smallest amount|Take without permission',
+'PEAR|REAP|A fruit with a narrow neck|Gather a harvest',
+'GARDEN|DANGER|A plot for growing flowers|A threat to safety',
+'WOLF|FLOW|A wild relative of the dog|Move like water',
+'BREAD|BEARD|A loaf from the bakery|Hair on the chin',
+'SAVE|VASE|Keep for later|A container for cut flowers',
+'SHOUT|SOUTH|Call out loudly|Opposite of north',
+'LATE|TALE|After the expected time|A story',
+'TEACH|CHEAT|Give a lesson|Break the rules to win',
+'REACT|TRACE|Respond to something|Follow an outline',
+'STOP|POST|Come to a halt|A fence support',
+'SPOT|POTS|A small dot|Cooking vessels',
+'MEAT|TEAM|Food from an animal|Players on the same side',
+'PART|TRAP|A piece of a whole|A device for catching a mouse',
+'PASTE|TAPES|A thick glue|Old cassette recordings',
+'LEMON|MELON|A sour yellow fruit|A large fruit with a rind',
+'SHARE|HEARS|Divide with others|Picks up sound',
+'FORM|FROM|A document to fill in|The opposite of to',
+'RAT|ART|A rodent|What a gallery displays',
+'CARES|SCARE|Feels concern|Give someone a fright',
+'RENT|TERN|Pay to use a flat|A seabird with a forked tail',
+'RING|GRIN|Jewellery worn on a finger|A big smile'
+].map(function(x){return x.split('|');});
+function pairFor(d){return pairs[((d-EPOCH)%pairs.length+pairs.length)%pairs.length];}
+function bonusPanel(){
+  if(!G || !G.done || mode!=='daily' || G.id!==today()) return;
+  var key='pair'+G.id, stage=S.fl[key]||0, pair=pairFor(G.id);
+  var title='<h2 id="dlgT">Double Take</h2>';
+  if(stage===2) return openDlg(title+'<div class="lvl"><b>'+pair[0]+' → '+pair[1]+'</b><span>+30 XP</span></div><p>Both clues solved. A new pair arrives with the next vault.</p>');
+  var mix=rng(G.id+29), letters; do {letters=scramble(pair[0],mix).join(' ');} while(letters.split(' ').join('')===pair[1]);
+  openDlg(title+'<p>Same letters, two words. Solve both for 30 XP. Your streak is safe.</p><h3>Clue '+(stage+1)+' of 2</h3><div class="lvl"><b>'+letters+'</b></div><form id="pairForm"><p><label for="pairAnswer">'+pair[stage+2]+'</label></p><input id="pairAnswer" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="'+pair[0].length+'" style="width:100%;padding:12px;border:1px solid var(--blue);border-radius:8px;font-size:18px;text-transform:uppercase;margin:10px 0"><button class="cta pri big" type="submit">Check word</button><p id="pairNote" role="status"></p></form>');
+  var input=$('pairAnswer'); input.focus();
+  $('pairForm').onsubmit=function(e){
+    e.preventDefault();
+    if(today()!==G.id){closeDlg();start('daily');return;}
+    if((S.fl[key]||0)!==stage)return;
+    if(input.value.trim().toUpperCase()!==pair[stage]){
+      $('pairNote').textContent='Try again. Use each letter once.';input.select();return;
+    }
+    S.fl[key]=stage+1;
+    if(stage===1){gain(30);sfx.level();}else sfx.bolt();
+    save();showWin();bonusPanel();
+  };
+}
+
 function showWin() {
   $('secret').innerHTML = P.final.split('').map(function (c, i) { return '<span style="--i:' + i + '">' + c + '</span>'; }).join('');
   $safe.classList.add('open'); $play.hidden = true; $win.hidden = false;
@@ -432,6 +488,7 @@ function showWin() {
     '<p>The secret word was <b>' + P.final + '</b></p>' +
     '<div class="facts four">' + fact(fmt(G.t), 'Time') + fact(h, 'Hints') + fact(d ? streakNow() : '\u221e', d ? 'Streak' : 'Practice') + fact('+' + G.xp, 'XP') + '</div>' +
     (c ? '<p class="duel">' + (G.t <= c.t ? 'You beat your friend\u2019s time of ' : 'Your friend was faster: ') + '<b>' + fmt(c.t) + '</b></p>' : '') +
+    (d ? '<button class="cta big" data-act="pair">Double Take · ' + (S.fl['pair'+G.id]===2 ? 'Solved ✓' : 'Bonus +30 XP') + '</button>' : '') +
     (d ? '<div class="row"><button class="cta pri" data-act="duel">Challenge a friend</button><button class="cta" data-act="share">Share result</button></div>' : '') +
     '<div class="row"><button class="cta' + (d ? '' : ' pri') + '" data-act="rush">\u26A1 60 Second Rush</button><button class="cta" data-act="practice">' + (d ? 'Practice vault' : 'New vault') + '</button></div>' +
     '<p>' + (d ? 'Next daily vault in <b id="next">' + nextIn() + '</b>' : 'Practice does not affect your daily streak.') + '</p><p id="shareMsg" role="status"></p>';
@@ -623,7 +680,8 @@ function drawSound() { $('bSound').setAttribute('aria-pressed', S.sound); $('bSo
 $('bSound').onclick = function () { S.sound = !S.sound; save(); drawSound(); sfx.tick(); };
 $win.addEventListener('click', function (e) {
   var b = e.target.closest && e.target.closest('[data-act]'), a = b && b.dataset.act;
-  if (a === 'share') share(shareText(), 'Result copied \u2014 paste it anywhere!');
+  if (a === 'pair') bonusPanel();
+  else if (a === 'share') share(shareText(), 'Result copied \u2014 paste it anywhere!');
   else if (a === 'duel') share(duelText(), 'Challenge link copied \u2014 send it to a friend!');
   else if (a === 'rshare') share('Word Vault \u26A1 60 Second Rush\nScore ' + b.dataset.s + ' \u00b7 ' + b.dataset.n + ' words \u00b7 top combo ' + b.dataset.c + '\nCan you beat it?\n' + LINK, 'Score copied \u2014 paste it anywhere!');
   else if (a === 'practice') start('practice', mode === 'practice');
