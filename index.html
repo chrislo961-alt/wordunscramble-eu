@@ -54,6 +54,8 @@
     </style>
       <style>
       #rack-preview{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px auto 4px}
+      .rack-example-label{align-self:center;color:var(--muted);font-size:.8rem;font-weight:600;margin-right:4px}
+      @media(max-width:390px){.rack-example-label{flex-basis:100%;text-align:center;margin:0}}
       #rack-preview:empty,#length-jumps:empty{display:none}
       #rack-preview button{position:relative;flex:0 0 42px;height:44px;padding:0 3px 4px 0;border-radius:8px;border:1px solid #d6bd8b;background:linear-gradient(#fff8e6,#f8e6bf);color:#253245;font:800 21px/1 system-ui;box-shadow:0 2px #c9ab72}
       #rack-preview small{position:absolute;bottom:3px;right:3px;font:700 10px/1 system-ui}
@@ -237,7 +239,15 @@ document.addEventListener("DOMContentLoaded", () => {
   const jumps = document.getElementById("length-jumps");
   function paint() {
     rack.replaceChildren();
-    const raw = field.value.replace(/\s/g, "?");
+    const example = field.value === "";
+    rack.setAttribute("aria-label", example ? "Example letters. Select a tile to try STARE." : "Letter tiles. Select a tile to edit it.");
+    if (example) {
+      const label = document.createElement("span");
+      label.className = "rack-example-label";
+      label.textContent = "Example";
+      rack.append(label);
+    }
+    const raw = (example ? "STARE" : field.value).replace(/\s/g, "?");
     for (let i=0; i<raw.length; i++) {
       const c = raw[i].toLowerCase();
       if (!/^[a-z?*]$/.test(c)) continue;
@@ -253,6 +263,11 @@ document.addEventListener("DOMContentLoaded", () => {
       tile.setAttribute("aria-label", "Edit tile " + (i+1) + ", " + (blank ? "blank" : c.toUpperCase()) + ", " + points + (points===1 ? " point" : " points"));
       tile.title = "Select this letter to replace it";
       tile.onclick = () => { field.focus(); field.setSelectionRange(i,i+1); };
+      if (example) {
+        tile.title = "Try STARE";
+        tile.setAttribute("aria-label", "Try STARE, example letter " + c.toUpperCase());
+        tile.onclick = () => document.querySelector('.examples [data-example="stare"]').click();
+      }
       rack.append(tile);
     }
   }
