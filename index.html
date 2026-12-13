@@ -36,6 +36,38 @@
       .vault-invite:hover strong { text-decoration:underline; }
       .vault-invite:focus-visible { outline:3px solid #315f9f; outline-offset:3px; }
     </style>
+      <style>
+      #rack-preview{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px auto 4px}
+      #rack-preview:empty,#length-jumps:empty{display:none}
+      #rack-preview button{position:relative;flex:0 0 42px;height:44px;padding:0 3px 4px 0;border-radius:8px;border:1px solid #d6bd8b;background:linear-gradient(#fff8e6,#f8e6bf);color:#253245;font:800 21px/1 system-ui;box-shadow:0 2px #c9ab72}
+      #rack-preview small{position:absolute;bottom:3px;right:3px;font:700 10px/1 system-ui}
+      #rack-preview .blank{background:var(--blue-soft);border:1px dashed var(--blue);color:var(--blue);box-shadow:0 2px #afc5e1}
+      #rack-preview button:hover,#rack-preview button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+      #length-jumps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0;font-size:.86rem;color:var(--muted)}
+      #length-jumps button{padding:7px 11px;min-height:38px;border:1px solid #c8d9ef;background:var(--blue-soft);color:var(--blue-dark);font:700 .85rem/1.2 system-ui;border-radius:10px}
+      #length-jumps button:hover,#length-jumps button:focus-visible{background:var(--blue);color:white}
+      #results .group h2,#length-jumps{scroll-margin-top:100px}
+      #results .group h2:focus{outline:2px solid var(--blue);outline-offset:4px;border-radius:4px}
+      @media(max-width:760px){
+        .nav{gap:4px;padding:6px 0;min-height:0}
+        .nav .brand-logo{height:34px;width:auto}
+        .nav nav a{padding:6px 8px;font-size:.81rem}
+        main.shell{padding-top:2px}
+        main .tool{margin:8px auto 16px;padding:14px}
+        .tool .eyebrow{margin:0 0 5px;font-size:.7rem}
+        .tool h1{font-size:clamp(1.65rem,7.8vw,2.4rem);margin-bottom:6px}
+        .tool .lead{font-size:.92rem;line-height:1.4}
+        .hero-meta{margin-top:5px;font-size:.74rem}
+        .hero-meta span{display:none}
+        .search-shell{padding:7px;margin-top:8px}
+        .search-shell .search{gap:5px;padding:5px;grid-template-columns:minmax(0,1fr)}
+        .search .letters{font-size:1rem;padding:10px 6px;min-height:44px;letter-spacing:.045em;width:100%}
+        .search #go{min-height:44px;padding:11px 6px}
+        #rack-preview{gap:5px}
+        #rack-preview button{flex-basis:36px;height:39px;font-size:18px}
+        #results .group h2,#length-jumps{scroll-margin-top:12px}
+      }
+    </style>
   </head>
   <body>
 <header><div class="shell nav"><a class="brand" href="/" aria-label="WordUnscramble.eu home"><img class="brand-logo" src="/assets/wordunscramble-logo.png" alt="WordUnscramble.eu" width="260" height="48"></a><nav><a href="/">Word Unscrambler</a><a href="/anagram-solver/">Anagram Solver</a><a href="/word-finder/">Word Finder</a><a href="/wordle-solver/">Wordle Solver</a><a href="/crossword-solver/">Crossword Solver</a><a href="/daily-word-game/">Play</a><a href="/guides/">Guides</a></nav></div></header>
@@ -45,10 +77,10 @@
         <h1>Word Unscrambler</h1>
         <p class="lead">Make words from your letters instantly. Enter 2–15 letters, use <b>?</b> for a blank tile, and find matching English words in seconds.</p>
         <p class="hero-meta"><span>Runs in your browser</span><span>No account required</span><a href="/how-it-works/">Word-list methodology</a></p>
-        <div class="search-shell"><div class="search"><input id="letters" class="letters" maxlength="15" autocomplete="off" autofocus aria-label="Letters to unscramble" placeholder="enter letters, e.g. stare" /><button id="go">FIND WORDS</button></div><div class="quick-actions"><button id="shuffle" class="secondary" type="button">Shuffle</button><button id="clear" class="secondary" type="button">Clear</button><button id="share-search" class="secondary" type="button">Share</button></div><div class="examples"><span class="muted">Try:</span><button class="example" data-example="stare">STARE</button><button class="example" data-example="listen">LISTEN</button><button class="example" data-example="qu?tz">QU?TZ</button></div><div class="trustline"><span>Common words shown first</span><span>Scrabble point values</span><span>Searches stay in your browser</span></div></div>
+        <div class="search-shell"><div class="search"><input id="letters" class="letters" maxlength="15" autocomplete="off" autofocus aria-label="Letters to unscramble" placeholder="enter letters, e.g. stare" /><button id="go">FIND WORDS</button></div><div id="rack-preview" role="group" aria-label="Letter tiles. Select a tile to edit it."></div><div class="quick-actions"><button id="shuffle" class="secondary" type="button">Shuffle</button><button id="clear" class="secondary" type="button">Clear</button><button id="share-search" class="secondary" type="button">Share</button></div><div class="examples"><span class="muted">Try:</span><button class="example" data-example="stare">STARE</button><button class="example" data-example="listen">LISTEN</button><button class="example" data-example="qu?tz">QU?TZ</button></div><div class="trustline"><span>Common words shown first</span><span>Scrabble point values</span><span>Searches stay in your browser</span></div></div>
         <div class="dictionary-row"><div><label for="dictionary">Dictionary</label><small>Common English is best for most searches.</small></div><select id="dictionary" class="dictionary"><option value="common">Common English</option><option value="broad">Broad English · 194k words</option><option value="enable">ENABLE public word list · 173k</option></select></div>
         <details class="advanced"><summary><span class="filter-icon" aria-hidden="true">⚙</span> Filters <small>Length · Starts with · Ends with · Contains</small></summary><div class="filters"><input id="starts" placeholder="Starts with" /><input id="ends" placeholder="Ends with" /><input id="contains" placeholder="Contains" /><select id="length"><option value="">Any length</option><option value="2">2 letters</option><option value="3">3 letters</option><option value="4">4 letters</option><option value="5">5 letters</option><option value="6">6 letters</option><option value="7">7 letters</option><option value="8">8 letters</option><option value="9">9 letters</option><option value="10">10 letters</option><option value="11">11 letters</option><option value="12">12 letters</option><option value="13">13 letters</option><option value="14">14 letters</option><option value="15">15 letters</option></select></div></details>
-        <div id="result-summary" class="meta" tabindex="-1"><span id="count" class="result-count" role="status" aria-live="polite">Try a rack or enter your own letters</span><select id="sort" class="sort"><option value="length">Longest first</option><option value="score">Highest points</option><option value="az">A-Z</option></select></div><div id="results" class="results"><section class="sample-results" aria-label="Example results"><div class="sample-heading"><div><p class="eyebrow">Example results</p><h2>STARE</h2></div><button type="button" class="example sample-run" data-example="stare">Try this rack</button></div><div class="sample-group"><strong>5 letters</strong><span>STARE</span><span>RATES</span><span>TEARS</span><span>TARES</span></div><div class="sample-group"><strong>4 letters</strong><span>STAR</span><span>RATE</span><span>SEAT</span><span>EAST</span></div></section></div><a class="vault-invite" href="/daily-word-game/"><span>Unscramble five words to unlock today’s secret word.</span><strong>Play Word Vault <span aria-hidden="true">→</span></strong></a><div class="tool-note">Fast local search across a large English word list. No account or AI request required.</div>
+        <div id="result-summary" class="meta" tabindex="-1"><span id="count" class="result-count" role="status" aria-live="polite">Try a rack or enter your own letters</span><select id="sort" class="sort"><option value="length">Longest first</option><option value="score">Highest points</option><option value="az">A-Z</option></select></div><div id="length-jumps" role="group" aria-label="Jump to word length"></div><div id="results" class="results"><section class="sample-results" aria-label="Example results"><div class="sample-heading"><div><p class="eyebrow">Example results</p><h2>STARE</h2></div><button type="button" class="example sample-run" data-example="stare">Try this rack</button></div><div class="sample-group"><strong>5 letters</strong><span>STARE</span><span>RATES</span><span>TEARS</span><span>TARES</span></div><div class="sample-group"><strong>4 letters</strong><span>STAR</span><span>RATE</span><span>SEAT</span><span>EAST</span></div></section></div><a class="vault-invite" href="/daily-word-game/"><span>Unscramble five words to unlock today’s secret word.</span><strong>Play Word Vault <span aria-hidden="true">→</span></strong></a><div class="tool-note">Fast local search across a large English word list. No account or AI request required.</div>
       </section>
 
       <section class="hero-guidance" data-hero-guidance><div><small>Best for</small><strong>Making possible words from a rack of letters</strong></div><div><small>Use instead</small><strong><a href="/anagram-solver/">Anagram Solver</a> when every letter must be used</strong></div><div><small>Trust</small><strong>Free · no account · searches stay in your browser</strong></div></section><section class="content">
@@ -143,5 +175,63 @@
       <!-- programmatic-browse:start --><section class="content"><p class="eyebrow">Browse by clue</p><h2>Explore word lists by letters and length</h2><p class="content-intro">Jump straight to words that start with, end with or contain a letter, or browse the most useful word lengths.</p><div class="links"><a href="/words-that-start-with/">Words that start with...</a><a href="/words-that-end-with/">Words that end with...</a><a href="/words-containing/">Words containing...</a><a href="/4-letter-words/">4 letter words</a><a href="/5-letter-words/">5 letter words</a><a href="/6-letter-words/">6 letter words</a><a href="/7-letter-words/">7 letter words</a></div></section><!-- programmatic-browse:end --></main>
     <footer><div class="shell"><div class="footerlinks"><a href="/">Word Unscrambler</a><a href="/anagram-solver/">Anagram Solver</a><a href="/word-finder/">Word Finder</a><a href="/daily-word-game/">Daily Game</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/how-it-works/">How it works</a><a href="/editorial-policy/">Editorial policy</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><p>Independent English word tool. Game trademarks belong to their respective owners.</p></div></footer>
     <script src="/assets/app.js?v=20260904-definition3" defer></script>
+  <script>
+document.addEventListener("DOMContentLoaded", () => {
+  const field = document.getElementById("letters");
+  const rack = document.getElementById("rack-preview");
+  const results = document.getElementById("results");
+  const jumps = document.getElementById("length-jumps");
+  function paint() {
+    rack.replaceChildren();
+    const raw = field.value.replace(/\s/g, "?");
+    for (let i=0; i<raw.length; i++) {
+      const c = raw[i].toLowerCase();
+      if (!/^[a-z?*]$/.test(c)) continue;
+      const tile = document.createElement("button");
+      const blank = c === "?" || c === "*";
+      const points = blank ? 0 : POINTS[c];
+      tile.type = "button";
+      tile.textContent = blank ? "" : c.toUpperCase();
+      if (blank) tile.className = "blank";
+      const number = document.createElement("small");
+      number.textContent = points;
+      tile.append(number);
+      tile.setAttribute("aria-label", "Edit tile " + (i+1) + ", " + (blank ? "blank" : c.toUpperCase()) + ", " + points + (points===1 ? " point" : " points"));
+      tile.title = "Select this letter to replace it";
+      tile.onclick = () => { field.focus(); field.setSelectionRange(i,i+1); };
+      rack.append(tile);
+    }
+  }
+  function lengths() {
+    jumps.replaceChildren();
+    const groups = results.querySelectorAll(".group h2");
+    for (const heading of groups) {
+      const count = heading.querySelector("span");
+      if (!count) continue;
+      const n = parseInt(heading.textContent,10);
+      const total = parseInt(count.textContent,10);
+      if (!n || !total) continue;
+      count.textContent = total + (total===1 ? " word" : " words");
+      if (groups.length < 2) continue;
+      if (!jumps.childElementCount) jumps.textContent = "Jump to";
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = n + " letters";
+      b.setAttribute("aria-label", "Jump to " + n + " letters, " + count.textContent);
+      heading.tabIndex = -1;
+      b.onclick = () => { heading.focus({preventScroll:true}); heading.scrollIntoView({block:"start"}); };
+      jumps.append(b);
+    }
+    paint();
+  }
+  field.addEventListener("input", paint);
+  document.addEventListener("click", e => {
+    if (e.target.closest("#shuffle,#clear,#go,[data-example]")) queueMicrotask(paint);
+  });
+  window.addEventListener("pageshow", paint);
+  new MutationObserver(lengths).observe(results,{childList:true});
+  lengths();
+});
+    </script>
   </body>
 </html>
