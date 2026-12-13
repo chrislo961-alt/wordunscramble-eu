@@ -32,6 +32,22 @@
         background:var(--blue-soft,#edf3fb); color:var(--ink,#152235);
         font-size:.9rem; line-height:1.5; text-decoration:none;
       }
+      .vault-invite{border:1px solid #d3e2f5}
+      .vault-copy b{margin-right:5px}
+      .vault-details{display:flex;flex-wrap:wrap;gap:3px 14px;font-size:.8rem;color:#425875;margin-top:3px}
+      .vault-clock{font-variant-numeric:tabular-nums}
+      .vault-streak{font-weight:700;color:var(--blue-dark)}
+      .vault-tiles{display:flex;gap:4px}
+      .vault-tiles i{display:grid;place-items:center;width:25px;height:28px;background:#fff;border:1px solid #b7cde8;border-radius:5px;box-shadow:0 2px #c6d8ed;font:800 16px system-ui}
+      .vault-tiles .open{background:var(--blue);color:white;border-color:var(--blue)}
+      .vault-invite.cracked .open{background:#217355;border-color:#217355;box-shadow:0 2px #b1dbce}
+      .vault-invite.cracked .vault-label{color:#196043;font-weight:700}
+      @media(max-width:760px){
+        #results:has(> .top-results) + .vault-invite{gap:12px;padding:12px}
+        .vault-copy{flex-basis:100%}
+        .vault-tiles i{width:20px;height:23px}
+        .vault-invite strong{font-size:.84rem}
+      }
       .vault-invite strong { color:var(--blue,#315f9f); }
       .vault-invite:hover strong { text-decoration:underline; }
       .vault-invite:focus-visible { outline:3px solid #315f9f; outline-offset:3px; }
@@ -80,7 +96,13 @@
         <div class="search-shell"><div class="search"><input id="letters" class="letters" maxlength="15" autocomplete="off" autofocus aria-label="Letters to unscramble" placeholder="enter letters, e.g. stare" /><button id="go">FIND WORDS</button></div><div id="rack-preview" role="group" aria-label="Letter tiles. Select a tile to edit it."></div><div class="quick-actions"><button id="shuffle" class="secondary" type="button">Shuffle</button><button id="clear" class="secondary" type="button">Clear</button><button id="share-search" class="secondary" type="button">Share</button></div><div class="examples"><span class="muted">Try:</span><button class="example" data-example="stare">STARE</button><button class="example" data-example="listen">LISTEN</button><button class="example" data-example="qu?tz">QU?TZ</button></div><div class="trustline"><span>Common words shown first</span><span>Scrabble point values</span><span>Searches stay in your browser</span></div></div>
         <div class="dictionary-row"><div><label for="dictionary">Dictionary</label><small>Common English is best for most searches.</small></div><select id="dictionary" class="dictionary"><option value="common">Common English</option><option value="broad">Broad English · 194k words</option><option value="enable">ENABLE public word list · 173k</option></select></div>
         <details class="advanced"><summary><span class="filter-icon" aria-hidden="true">⚙</span> Filters <small>Length · Starts with · Ends with · Contains</small></summary><div class="filters"><input id="starts" placeholder="Starts with" /><input id="ends" placeholder="Ends with" /><input id="contains" placeholder="Contains" /><select id="length"><option value="">Any length</option><option value="2">2 letters</option><option value="3">3 letters</option><option value="4">4 letters</option><option value="5">5 letters</option><option value="6">6 letters</option><option value="7">7 letters</option><option value="8">8 letters</option><option value="9">9 letters</option><option value="10">10 letters</option><option value="11">11 letters</option><option value="12">12 letters</option><option value="13">13 letters</option><option value="14">14 letters</option><option value="15">15 letters</option></select></div></details>
-        <div id="result-summary" class="meta" tabindex="-1"><span id="count" class="result-count" role="status" aria-live="polite">Try a rack or enter your own letters</span><select id="sort" class="sort"><option value="length">Longest first</option><option value="score">Highest points</option><option value="az">A-Z</option></select></div><div id="length-jumps" role="group" aria-label="Jump to word length"></div><div id="results" class="results"><section class="sample-results" aria-label="Example results"><div class="sample-heading"><div><p class="eyebrow">Example results</p><h2>STARE</h2></div><button type="button" class="example sample-run" data-example="stare">Try this rack</button></div><div class="sample-group"><strong>5 letters</strong><span>STARE</span><span>RATES</span><span>TEARS</span><span>TARES</span></div><div class="sample-group"><strong>4 letters</strong><span>STAR</span><span>RATE</span><span>SEAT</span><span>EAST</span></div></section></div><a class="vault-invite" href="/daily-word-game/"><span>Unscramble five words to unlock today’s secret word.</span><strong>Play Word Vault <span aria-hidden="true">→</span></strong></a><div class="tool-note">Fast local search across a large English word list. No account or AI request required.</div>
+        <div id="result-summary" class="meta" tabindex="-1"><span id="count" class="result-count" role="status" aria-live="polite">Try a rack or enter your own letters</span><select id="sort" class="sort"><option value="length">Longest first</option><option value="score">Highest points</option><option value="az">A-Z</option></select></div><div id="length-jumps" role="group" aria-label="Jump to word length"></div><div id="results" class="results"><section class="sample-results" aria-label="Example results"><div class="sample-heading"><div><p class="eyebrow">Example results</p><h2>STARE</h2></div><button type="button" class="example sample-run" data-example="stare">Try this rack</button></div><div class="sample-group"><strong>5 letters</strong><span>STARE</span><span>RATES</span><span>TEARS</span><span>TARES</span></div><div class="sample-group"><strong>4 letters</strong><span>STAR</span><span>RATE</span><span>SEAT</span><span>EAST</span></div></section></div><a class="vault-invite" href="/daily-word-game/">
+          <span class="vault-copy"><b>Word Vault</b> <span class="vault-label">Five words. One secret.</span>
+            <span class="vault-details"><span class="vault-streak">Start a streak</span><span>Next vault in <span class="vault-clock" role="timer">--:--:--</span></span></span>
+          </span>
+          <span class="vault-tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          <strong><span class="vault-action">Play Word Vault</span> <span aria-hidden="true">→</span></strong>
+        </a><div class="tool-note">Fast local search across a large English word list. No account or AI request required.</div>
       </section>
 
       <section class="hero-guidance" data-hero-guidance><div><small>Best for</small><strong>Making possible words from a rack of letters</strong></div><div><small>Use instead</small><strong><a href="/anagram-solver/">Anagram Solver</a> when every letter must be used</strong></div><div><small>Trust</small><strong>Free · no account · searches stay in your browser</strong></div></section><section class="content">
@@ -232,6 +254,53 @@ document.addEventListener("DOMContentLoaded", () => {
   new MutationObserver(lengths).observe(results,{childList:true});
   lengths();
 });
+    </script>
+    <script>
+(() => {
+  const card = document.querySelector('.vault-invite');
+  const squares = card.querySelectorAll('.vault-tiles i');
+  const clock = card.querySelector('.vault-clock');
+  const key = 'wordVault.v1', dayMs = 86400000;
+  let day, timer;
+  function refresh() {
+    day = Math.floor(Date.now()/dayMs);
+    let data;
+    try { data = JSON.parse(localStorage.getItem(key)); } catch {}
+    const stats = data?.stats;
+    const run = data?.daily?.id === day ? data.daily : null;
+    const done = !!(run?.done || data?.hist?.[day]);
+    const streak = [day,day-1].includes(stats?.last) && Number.isSafeInteger(stats.streak) && stats.streak>0 ? stats.streak : 0;
+    let count = 0;
+    squares.forEach((tile,i) => {
+      const open = done || !!run?.solved?.[i];
+      tile.classList.toggle('open',open);
+      tile.textContent = open ? '✓' : '';
+      if(open) count++;
+    });
+    const started = count || run?.started;
+    card.querySelector('.vault-label').textContent = done ? 'Vault cracked today' : count === 5 ? 'Final word waiting' : started ? count + ' of 5 locks open' : 'Five words. One secret.';
+    card.querySelector('.vault-streak').textContent = streak ? streak + '-day streak' : 'Start a streak';
+    card.querySelector('.vault-action').textContent = done ? (data?.fl?.['pair'+day]===2 ? 'View results' : 'Play Double Take') : started ? 'Continue Word Vault' : 'Play Word Vault';
+    card.classList.toggle('cracked',done);
+    tick();
+  }
+  function tick() {
+    const ms = (day+1)*dayMs-Date.now();
+    if(ms<=0 || ms>dayMs) return refresh();
+    const t = Math.ceil(ms/1000);
+    clock.textContent = [Math.floor(t/3600), Math.floor(t/60)%60, t%60].map(n=>String(n).padStart(2,'0')).join(':');
+  }
+  function sync() {
+    clearInterval(timer);
+    refresh();
+    if(!document.hidden && document.querySelector('#results > .top-results')) timer=setInterval(tick,1000);
+  }
+  new MutationObserver(sync).observe(document.getElementById('results'),{childList:true});
+  window.addEventListener('storage',e=>{if(!e.key || e.key===key) sync();});
+  window.addEventListener('pageshow',sync);
+  document.addEventListener('visibilitychange',sync);
+  sync();
+})();
     </script>
   </body>
 </html>
