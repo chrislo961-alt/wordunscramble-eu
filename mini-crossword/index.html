@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daily Mini Crossword – Free 5×5 Crossword Puzzle | WordUnscramble.eu</title>
+  <meta name="description" content="Play a free daily 5×5 mini crossword with original English clues, a bonus word, streaks and practice puzzles. No sign-up or download required.">
+  <link rel="canonical" href="https://wordunscramble.eu/mini-crossword/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta name="theme-color" content="#315f9f">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="WordUnscramble.eu">
+  <meta property="og:title" content="Daily Mini Crossword – Free 5×5 Puzzle">
+  <meta property="og:description" content="Ten clues, one mini crossword and a secret bonus word. Solve a fresh puzzle every day.">
+  <meta property="og:url" content="https://wordunscramble.eu/mini-crossword/">
+  <meta property="og:image" content="https://wordunscramble.eu/social-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://wordunscramble.eu/social-card.png">
+  <link rel="stylesheet" href="/assets/style.css">
+  <link rel="stylesheet" href="/assets/ui-polish.css?v=20260904-1">
+  <link rel="stylesheet" href="/mini-crossword/mini-crossword.css?v=1">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Daily Mini Crossword","url":"https://wordunscramble.eu/mini-crossword/","applicationCategory":"GameApplication","operatingSystem":"Any","description":"An original free 5 by 5 English crossword with across and down clues, a bonus anagram, daily challenges and practice puzzles.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"WordUnscramble.eu","url":"https://wordunscramble.eu/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://wordunscramble.eu/"},{"@type":"ListItem","position":2,"name":"Daily Mini Crossword","item":"https://wordunscramble.eu/mini-crossword/"}]}]}</script>
+</head>
+<body>
+<header><div class="shell nav"><a class="brand" href="/" aria-label="WordUnscramble.eu home"><img class="brand-logo" src="/assets/wordunscramble-logo.png" alt="WordUnscramble.eu" width="260" height="48"></a><nav><a href="/">Word Unscrambler</a><a href="/anagram-solver/">Anagram Solver</a><a href="/word-finder/">Word Finder</a><a href="/wordle-solver/">Wordle Solver</a><a href="/crossword-solver/">Crossword Solver</a><a href="/daily-word-game/">Play</a><a href="/guides/">Guides</a></nav></div></header>
+<main class="shell mini-page">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/daily-word-game/">Play</a> <span aria-hidden="true">/</span> <span aria-current="page">Mini Crossword</span></nav>
+  <section class="mini-game" aria-labelledby="mini-title">
+    <div class="mini-heading">
+      <div>
+        <h1 id="mini-title">Daily Mini Crossword</h1>
+        <p>Ten clues. Five by five. One little challenge.</p>
+      </div>
+      <a class="mini-other-game" href="/daily-word-game/">Word Vault <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="mini-toolbar">
+      <div class="mini-mode" aria-label="Choose puzzle mode">
+        <button type="button" id="mode-daily" aria-pressed="true">Today</button>
+        <button type="button" id="mode-practice" aria-pressed="false">Practice</button>
+        <button type="button" id="mode-archive" aria-pressed="false">Archive</button>
+      </div>
+      <div class="mini-stats" aria-label="Game statistics">
+        <div><small>STREAK</small><strong id="mini-streak">—</strong></div>
+        <div><small>TIME</small><strong id="mini-time">0:00</strong></div>
+        <div><small>BEST DAILY</small><strong id="mini-best">—</strong></div>
+      </div>
+    </div>
+    <div id="mini-archive-bar" class="mini-archive-bar" hidden>
+      <label for="mini-archive">Choose a previous daily puzzle</label>
+      <select id="mini-archive"></select>
+    </div>
+    <div class="mini-puzzle-meta"><span id="mini-date">Loading puzzle…</span><span id="mini-next"></span></div>
+    <div id="mini-loading" class="mini-state" role="status">Loading your crossword…</div>
+    <div id="mini-board-area" class="mini-board-area" hidden>
+      <div class="mini-play">
+        <div class="mini-active-clue" aria-live="polite">
+          <button type="button" class="mini-clue-arrow" id="mini-prev" aria-label="Previous clue">‹</button>
+          <div><span id="mini-current-label">1 Across</span><strong id="mini-current-clue"></strong></div>
+          <button type="button" class="mini-clue-arrow" id="mini-next-clue" aria-label="Next clue">›</button>
+        </div>
+        <div id="mini-grid" class="mini-grid" role="group" aria-label="5 by 5 crossword grid"></div>
+        <div class="mini-progress">
+          <span id="mini-filled">0 squares filled</span>
+          <span id="mini-hints">0 hints</span>
+        </div>
+        <div class="mini-actions">
+          <button type="button" id="mini-check" class="mini-secondary">Check</button>
+          <button type="button" id="mini-hint" class="mini-secondary">Reveal letter</button>
+          <button type="button" id="mini-direction" class="mini-secondary">Switch direction</button>
+          <button type="button" id="mini-new-practice" class="mini-secondary" hidden>New practice</button>
+        </div>
+        <div class="mini-keyboard" id="mini-keyboard" role="group" aria-label="On-screen keyboard"></div>
+        <div class="mini-message" id="mini-message" role="status" aria-live="polite">Select a clue or square to begin.</div>
+      </div>
+      <div class="mini-clue-list">
+        <p class="mini-clue-help">Select a clue to jump to its answer.</p>
+        <div class="mini-clue-columns">
+          <div><h2>Across</h2><ol id="mini-across" class="mini-clues" aria-label="Across clues"></ol></div>
+          <div><h2>Down</h2><ol id="mini-down" class="mini-clues" aria-label="Down clues"></ol></div>
+        </div>
+      </div>
+    </div>
+    <div id="mini-result" class="mini-result" hidden>
+      <div class="mini-result-title"><span class="mini-success-mark" aria-hidden="true">✓</span><div><h2>Puzzle complete!</h2><p id="mini-result-text"></p></div></div>
+      <div id="mini-bonus" class="mini-bonus">
+        <h3>Bonus word</h3>
+        <p>Rearrange the highlighted letters to solve one final clue.</p>
+        <div id="mini-bonus-letters" class="mini-bonus-letters" aria-label="Bonus letters"></div>
+        <p id="mini-bonus-clue" class="mini-bonus-clue"></p>
+        <form id="mini-bonus-form" class="mini-bonus-form"><label class="mini-sr" for="mini-bonus-input">Bonus answer</label><input id="mini-bonus-input" autocomplete="off" autocapitalize="characters" maxlength="5" placeholder="Type the bonus word"><button type="submit">Solve</button></form>
+        <p id="mini-bonus-message" role="status"></p>
+      </div>
+      <div class="mini-result-actions"><button type="button" id="mini-share">Share result</button><button type="button" id="mini-play-more" class="mini-secondary">Try practice</button></div>
+      <p class="mini-fineprint">Your progress is stored on this device when browser storage is available.</p>
+    </div>
+    <noscript><p>This crossword needs JavaScript to accept answers and save progress. Learn the rules below or use our <a href="/crossword-solver/">Crossword Solver</a>.</p></noscript>
+  </section>
+  <section class="content mini-info">
+    <h2>How to play the Daily Mini Crossword</h2>
+    <p>Fill the white squares with English words using the across and down clues. Each white square belongs to both an across and a down answer, so a correct letter helps solve two clues. Choose a clue, then type with your keyboard or tap the on-screen letters.</p>
+    <p>Clue numbers mark the first square of an answer. Click the same square twice, or choose Switch direction, to move between across and down. Arrow keys move around the board; Enter or the clue arrows move to another clue. Check highlights entered letters that don't fit, while Reveal letter fills one selected square and counts as a hint.</p>
+    <h2>Play daily or practice at your own pace</h2>
+    <p>The first season includes 60 original daily mini crosswords, with a new puzzle scheduled at midnight UTC for each day of the season. Everyone sees the same daily crossword. Practice uses a separate pool of boards and does not change your daily streak or best daily time. The archive lets you revisit elapsed daily puzzles on the same board.</p>
+    <h2>Unlock a bonus word</h2>
+    <p>After completing the grid, several squares are highlighted. Rearrange their letters to answer the bonus clue. The bonus is optional and is never needed to keep your daily streak.</p>
+    <h2>Tips for solving a mini crossword</h2>
+    <ul><li>Start with the clues you know immediately.</li><li>Use crossing letters before trying a second answer.</li><li>Pay attention to spelling and grammatical forms.</li><li>Use Check or Reveal letter only when you want assistance.</li></ul>
+    <p>Practicing another puzzle? Find candidate words from your known letters with our <a href="/crossword-solver/">Crossword Pattern Solver</a>, or try <a href="/daily-word-game/">Word Vault and 60 Second Rush</a>.</p>
+    <h2>Frequently asked questions</h2>
+    <h3>Is the mini crossword free?</h3><p>Yes. No subscription, account or app download is required.</p>
+    <h3>Where is my progress saved?</h3><p>Your letters, completed puzzles and statistics are saved locally in this browser when storage is available. Clearing site data or using another device will not restore those statistics.</p>
+    <h3>Is this an official newspaper crossword?</h3><p>No. WordUnscramble.eu publishes its own crossword grids and clues independently of other crossword publishers.</p>
+  </section>
+</main>
+<footer><div class="shell"><div class="footerlinks"><a href="/">Word Unscrambler</a><a href="/anagram-solver/">Anagram Solver</a><a href="/word-finder/">Word Finder</a><a href="/daily-word-game/">Daily Game</a><a href="/guides/">Guides</a><a href="/about/">About</a><a href="/how-it-works/">How it works</a><a href="/editorial-policy/">Editorial policy</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/contact/">Contact</a></div><p>Independent English word tool. Game trademarks belong to their respective owners.</p></div></footer>
+<script type="module" src="/mini-crossword/mini-crossword.mjs?v=1"></script>
+</body>
+</html>
