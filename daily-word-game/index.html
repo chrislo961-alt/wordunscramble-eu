@@ -20,7 +20,54 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="google-adsense-account" content="ca-pub-9212084765206199">
     <link rel="stylesheet" href="/assets/style.css?v=20261203-game1">
-    <link rel="stylesheet" href="/assets/game-switcher.css?v=1">
+    <style>
+/* Visible navigation between the two independent daily games. */
+.game-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 530px;
+  margin: 12px auto 16px;
+  padding: 5px;
+  border: 1px solid #d3deec;
+  border-radius: 14px;
+  background: #eaf0f9;
+}
+.game-switcher a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 9px 10px;
+  border: 1px solid #9db5d4;
+  border-radius: 9px;
+  background: #fff;
+  color: #234b80;
+  font-size: .94rem;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.game-switcher a[aria-current="page"] {
+  border-color: #315f9f;
+  background: #315f9f;
+  color: #fff;
+}
+.game-switcher a:not([aria-current="page"]):hover {
+  background: #f0f5ff;
+  border-color: #315f9f;
+}
+.game-switcher a:focus-visible {
+  outline: 3px solid #183b6b;
+  outline-offset: 3px;
+}
+@media (max-width: 390px) {
+  .game-switcher { gap: 6px; margin: 8px auto 12px; }
+  .game-switcher a { padding-inline: 5px; font-size: .88rem; }
+}
+</style>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"Game","name":"Word Vault","url":"https://wordunscramble.eu/daily-word-game/","description":"Unscramble five words, collect a letter from each and solve the secret word to open today's vault. Play daily, practice or race the clock in 60 Second Rush.","gamePlatform":"Web browser","applicationCategory":"Game","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"WordUnscramble.eu","url":"https://wordunscramble.eu/"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://wordunscramble.eu/"},{"@type":"ListItem","position":2,"name":"Word Vault","item":"https://wordunscramble.eu/daily-word-game/"}]}</script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9212084765206199" crossorigin="anonymous"></script>

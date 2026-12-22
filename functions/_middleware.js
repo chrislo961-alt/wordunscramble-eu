@@ -112,6 +112,8 @@ export async function onRequest(context) {
   }
 
   const shared = [];
+  // Fit the eighth nav link while leaving the existing mobile scrolling intact.
+  shared.push('<style>@media(min-width:761px){header .nav nav{gap:3px}header .nav nav a{padding-inline:7px}}</style>');
   if (!/ui-polish\.css/i.test(html)) shared.push('<link rel="stylesheet" href="/assets/ui-polish.css?v=20260904-1">');
   if (!/rel=["']icon["']/i.test(html)) shared.push('<link rel="icon" href="/favicon.svg" type="image/svg+xml">');
   if (!/rel=["']apple-touch-icon["']/i.test(html)) shared.push('<link rel="apple-touch-icon" href="/apple-touch-icon.png">');
