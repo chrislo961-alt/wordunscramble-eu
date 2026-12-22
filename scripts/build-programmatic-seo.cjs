@@ -578,6 +578,7 @@ function buildSitemap() {
     '/words-with-friends-finder/',
     '/wordle-solver/',
     '/crossword-solver/',
+    '/mini-crossword/',
     '/word-checker/',
     '/word-scrambler/',
     '/5-letter-anagram-solver/',
